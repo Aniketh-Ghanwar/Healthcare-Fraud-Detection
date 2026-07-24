@@ -8,19 +8,19 @@ app = Flask(__name__)
 app.secret_key = 'supersecretkey'  # Used for session management
 
 # Load the trained model
-with open('fraud_detection_model4.pkl', 'rb') as f:
+with open(r'models\fraud_detection_model.pkl', 'rb') as f:
     model = pickle.load(f)
 
 # Ensure the Excel file for user registration exists
-if not os.path.exists('users.xlsx'):
-    pd.DataFrame(columns=['Username', 'Password']).to_excel('users.xlsx', index=False)
+if not os.path.exists('database/users.xlsx'):
+    pd.DataFrame(columns=['Username', 'Password']).to_excel('database/users.xlsx', index=False)
 
 # Home page route
 @app.route('/')
 def home():
     if 'username' not in session:
         return redirect(url_for('login'))
-    return render_template('home.html')
+    return render_template('index.html')
 
 # Register route
 from werkzeug.security import generate_password_hash
@@ -39,7 +39,7 @@ def register():
 
             # Check if username already exists
             try:
-                users = pd.read_excel('users.xlsx')
+                users = pd.read_excel('database/users.xlsx')
             except FileNotFoundError:
                 users = pd.DataFrame(columns=['Username', 'Password'])
 
@@ -54,7 +54,7 @@ def register():
             users = pd.concat([users, new_user], ignore_index=True)
 
             # Save to Excel file
-            with pd.ExcelWriter('users.xlsx', engine='openpyxl', mode='w') as writer:
+            with pd.ExcelWriter('database/users.xlsx', engine='openpyxl', mode='w') as writer:
                 users.to_excel(writer, index=False)
 
             return "Registration successful!"
@@ -73,7 +73,7 @@ def login():
         password = request.form['password'].strip()
 
         # Read the user data from Excel
-        users = pd.read_excel('users.xlsx')
+        users = pd.read_excel('database/users.xlsx')
 
         # Check if user exists
         if username in users['Username'].values:
@@ -109,7 +109,7 @@ def input_page():
         session['user_input'] = user_input
         return redirect(url_for('result'))
     
-    return render_template('input.html')
+    return render_template('predict.html')
 
 # Result page
 @app.route('/result')
@@ -141,7 +141,7 @@ def result():
 def chart():
     accuracy = 0.9853
     confusion_matrix = [[1440, 0], [42, 1375]]
-    return render_template('chart.html', accuracy=accuracy, confusion_matrix=confusion_matrix)
+    return render_template('dashboard.html', accuracy=accuracy, confusion_matrix=confusion_matrix)
 
 if __name__ == '__main__':
     app.run(debug=True)
