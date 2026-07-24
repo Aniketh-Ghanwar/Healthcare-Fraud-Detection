@@ -148,33 +148,45 @@ Result Displayed in Flask Application
 
 ## 📸 Application Screenshots
 
-### Home Page
+### 🏠 Home Page
 
-![alt text](image-1.png)
-
----
-
-### Login Page
-
-![alt text](image-2.png)
+![Home Page](screenshots/Home_Page.png)
 
 ---
 
-### Registration Page
+### 🔐 Login Page
 
-![alt text](image-3.png)
-
----
-
-### Data Input Page
-
-![alt text](image-4.png)
+![Login Page](screenshots/Login_Page.png)
 
 ---
 
-### Result Page
+### 👤 Registration Page
 
-![alt text](image-5.png)
+![Registration Page](screenshots/Register.png)
+
+---
+
+### 📝 Data Input Page
+
+![Data Input Page](screenshots/Data_Input_Page.png)
+
+---
+
+### 📊 Result Page
+
+![Result Page](screenshots/Result.png)
+
+---
+
+### 📈 Classification Report
+
+![Classification Report](screenshots/Classification_Report.png)
+
+---
+
+### 📉 Model Evaluation Metrics
+
+![Model Evaluation Metrics](screenshots/Model_Evaluation_Metric.png)
 
 ---
 
